@@ -10,3 +10,7 @@ KIBITZ.md
 reports/
 # Release artifacts
 /dist/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
