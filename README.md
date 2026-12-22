@@ -36,7 +36,7 @@ Installs the Windows app and the CLI (Start Menu shortcut, CLI on the user PATH)
 - **Banister impulse response** — CTL (fitness, 42 d), ATL (fatigue, 7 d) and
   TSB (form = CTL - ATL) folded from a daily TRIMP series, all in TRIMP points.
 - **Race pacing prediction** — finish time and min/km pace for 800 m to 100 km
-  from current chronic fitness, with the race-ready TSB window (`+5 .. +18`).
+  from current chronic fitness (10 km speed, Riegel's formula for the rest), with the race-ready TSB window (`+5 .. +18`).
 - **Gait kinematics** — cadence, vertical oscillation, ground contact time, leg
   spring stiffness and asymmetry. **Demo fixture**: no sensor or file importer
   is attached yet, and the output says `source: "demo"`.

@@ -4,6 +4,15 @@ All notable changes to SportsCraft. Version numbers live in `Cargo.toml`
 (`[workspace.package] version`) and are mirrored by `installer/installer.nsi`;
 see `docs/DEVELOPMENT.md` for the release convention.
 
+## Unreleased
+
+### Fixed
+- **Race prediction ignored distance.** One speed was used for every race, so 1500 m and a
+  marathon came out at the same pace. Chronic fitness now sets the 10 km speed (that result is
+  unchanged) and Riegel's formula, `t2 = t1 * (d2 / d1)^1.06`, carries it to other distances. It
+  was fitted to efforts of roughly 3.5 to 230 minutes, so 100 km is an extrapolation. Found by
+  the craftapp-demobench demo, which checks exactly this.
+
 ## 0.2.0 - 2026-11-06
 
 ### Added

@@ -73,6 +73,32 @@ fn pacing_prediction_scales_with_distance() {
 }
 
 #[test]
+fn pace_slows_down_as_the_race_gets_longer() {
+    let profile = SportsEngine::get_default_banister_profile("ATHLETE-ELITE-1");
+    let paces: Vec<f64> = [800.0, 1500.0, 5000.0, 10000.0, 21097.5, 42195.0, 100_000.0]
+        .iter()
+        .filter_map(|metres| SportsEngine::predict_race_pacing(&profile, *metres).ok())
+        .map(|prediction| prediction.recommended_pace_min_km)
+        .collect();
+    assert_eq!(paces.len(), 7);
+    assert!(paces.windows(2).all(|pair| pair[0] < pair[1]), "{paces:?}");
+}
+
+#[test]
+fn prediction_follows_riegel_from_ten_kilometres() {
+    let profile = SportsEngine::get_default_banister_profile("ATHLETE-ELITE-1");
+    let ten_k = SportsEngine::predict_race_pacing(&profile, 10000.0);
+    let twenty_k = SportsEngine::predict_race_pacing(&profile, 20000.0);
+    assert!(ten_k.is_ok() && twenty_k.is_ok());
+    if let (Ok(ten_k), Ok(twenty_k)) = (ten_k, twenty_k) {
+        let speed = 10_000.0 / ten_k.predicted_time_seconds;
+        assert!((speed - (3.8 + profile.current_fitness / 100.0 * 0.8)).abs() < 1e-9);
+        let ratio = twenty_k.predicted_time_seconds / ten_k.predicted_time_seconds;
+        assert!((ratio - 2.0_f64.powf(1.06)).abs() < 1e-9);
+    }
+}
+
+#[test]
 fn pacing_rejects_nonpositive_distance() {
     let profile = SportsEngine::get_default_banister_profile("ATHLETE-ELITE-1");
     assert!(SportsEngine::predict_race_pacing(&profile, 0.0).is_err());

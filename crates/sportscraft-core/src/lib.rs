@@ -20,6 +20,14 @@ use thiserror::Error;
 /// Athlete "form" (TSB, TRIMP points) the pacing engine considers race-ready.
 pub const OPTIMAL_TSB_WINDOW: (f64, f64) = (5.0, 18.0);
 
+/// Distance at which the speed derived from chronic fitness is taken to hold.
+const REFERENCE_DISTANCE_M: f64 = 10_000.0;
+
+/// Riegel's endurance exponent: `t2 = t1 * (d2 / d1)^1.06` (P. S. Riegel, "Athletic Records and
+/// Human Endurance", American Scientist 69, 1981). It was fitted to efforts between about 3.5
+/// and 230 minutes; ultra distances are an extrapolation and come out too fast.
+const RIEGEL_EXPONENT: f64 = 1.06;
+
 #[derive(Error, Debug)]
 pub enum SportsError {
     #[error("calculation error: {0}")]
@@ -73,7 +81,8 @@ impl SportsEngine {
         BiomechanicsModel::demo_gait_profile()
     }
 
-    /// Critical-velocity style pacing prediction from current chronic fitness.
+    /// Race prediction: chronic fitness sets the 10 km speed, Riegel's formula carries it to
+    /// other distances, so pace slows down as the race gets longer.
     pub fn predict_race_pacing(
         profile: &BanisterProfile,
         distance_m: f64,
@@ -89,7 +98,9 @@ impl SportsEngine {
                 "non-finite base speed from fitness profile".to_string(),
             ));
         }
-        let predicted_time = distance_m / base_speed_m_s;
+        let reference_time = REFERENCE_DISTANCE_M / base_speed_m_s;
+        let predicted_time =
+            reference_time * (distance_m / REFERENCE_DISTANCE_M).powf(RIEGEL_EXPONENT);
         let pace_min_km = (predicted_time / 60.0) / (distance_m / 1000.0);
 
         Ok(RacePacingPrediction {
