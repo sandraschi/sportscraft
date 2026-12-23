@@ -142,16 +142,16 @@ Each command prints the same JSON payload as the MCP tool (pretty-printed).
 
 ## Desktop UI
 
-- **Spectator** — league selector, standings table, fixtures, match predictor
+- **Spectator** - league selector, standings table, fixtures, match predictor
   (all demo data, labeled `source: demo`).
-- **Personal → Trainer** — goal / gym-or-home / level / days / minutes controls,
+- **Personal → Trainer** - goal / gym-or-home / level / days / minutes controls,
   weekly plan builder, single-workout builder, exercise library. Guidance is
   general fitness information, not medical advice.
-- **Personal → Lab** — Banister panel, gait panel, pacing simulator.
-- **File** — export the pacing plan as JSON (real file, real path reported) or
+- **Personal → Lab** - Banister panel, gait panel, pacing simulator.
+- **File** - export the pacing plan as JSON (real file, real path reported) or
   copy it to the clipboard.
-- **Distances** — 5K / 10K / half / marathon / 100K presets.
-- **View** — light/dark theme.
-- **Help** — About (version, transport, what is and is not implemented).
-- **Locale selector** — EN / DE / FR / ES / JA / KO / ZH; every UI string is
+- **Distances** - 5K / 10K / half / marathon / 100K presets.
+- **View** - light/dark theme.
+- **Help** - About (version, transport, what is and is not implemented).
+- **Locale selector** - EN / DE / FR / ES / JA / KO / ZH; every UI string is
   localized through `sportscraft_core::i18n`.

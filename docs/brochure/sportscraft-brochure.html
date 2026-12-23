@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>SportsCraft v0.2.0 — Technical Brochure &amp; Operator Handbook</title>
+  <title>SportsCraft v0.2.0 - Technical Brochure &amp; Operator Handbook</title>
   <meta name="author" content="Sandra Schipal" />
   <style>
     @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
@@ -201,43 +201,43 @@
   <p><strong>SportsCraft</strong> is a local spectator + personal-trainer sports studio. It covers</p>
 <p>European soccer as a spectator (demo tables, fixtures, match predictor) and</p>
 <p>works as a personal trainer in the gym or at home (exercise library, weekly</p>
-<p>plans, coached single workouts) — on top of the Banister fitness/fatigue/form</p>
+<p>plans, coached single workouts) - on top of the Banister fitness/fatigue/form</p>
 <p>lab, race pacing guidance, and IMU gait kinematics. Everything runs on your</p>
 <p>machine: no account, no cloud, no network port.</p>
 <h2 class="section-title">What works</h2>
 <ul>
-<li><strong>Spectator soccer (European, demo)</strong> — five leagues (Premier League, La Liga,</li>
+<li><strong>Spectator soccer (European, demo)</strong> - five leagues (Premier League, La Liga,</li>
 </ul>
 <p>Bundesliga, Serie A, Ligue 1) with standings, upcoming fixtures, and an</p>
 <p>Elo-style match predictor. All output says <code>source: &quot;demo&quot;</code>: no live feed.</p>
 <ul>
-<li><strong>Personal trainer (gym or home, demo)</strong> — 23-exercise catalog filtered by</li>
+<li><strong>Personal trainer (gym or home, demo)</strong> - 23-exercise catalog filtered by</li>
 </ul>
 <p>location, weekly plans for 2-5 days across strength / hypertrophy /</p>
 <p>conditioning / general goals and beginner / intermediate / advanced levels,</p>
 <p>and single coached workouts (warm-up, main, cooldown, TRIMP estimate, cues).</p>
 <p>Guidance is general fitness information, not medical advice.</p>
 <ul>
-<li><strong>Banister impulse response</strong> — CTL (fitness, 42 d), ATL (fatigue, 7 d) and</li>
+<li><strong>Banister impulse response</strong> - CTL (fitness, 42 d), ATL (fatigue, 7 d) and</li>
 </ul>
 <p>TSB (form = CTL - ATL) folded from a daily TRIMP series, all in TRIMP points.</p>
 <ul>
-<li><strong>Race pacing prediction</strong> — finish time and min/km pace for 800 m to 100 km</li>
+<li><strong>Race pacing prediction</strong> - finish time and min/km pace for 800 m to 100 km</li>
 </ul>
 <p>from current chronic fitness, with the race-ready TSB window (<code>+5 .. +18</code>).</p>
 <ul>
-<li><strong>Gait kinematics</strong> — cadence, vertical oscillation, ground contact time, leg</li>
+<li><strong>Gait kinematics</strong> - cadence, vertical oscillation, ground contact time, leg</li>
 </ul>
 <p>spring stiffness and asymmetry. <strong>Demo fixture</strong>: no sensor or file importer</p>
 <p>is attached yet, and the output says <code>source: &quot;demo&quot;</code>.</p>
 <ul>
-<li><strong>MCP server over stdio</strong> — eleven tools, no TCP port:</li>
+<li><strong>MCP server over stdio</strong> - eleven tools, no TCP port:</li>
 </ul>
 <p><code>status</code>, <code>athlete.profile</code>, <code>athlete.predict</code>, <code>gait.analyze</code>,</p>
 <p><code>soccer.leagues</code>, <code>soccer.standings</code>, <code>soccer.fixtures</code>, <code>soccer.predict</code>,</p>
 <p><code>trainer.catalog</code>, <code>trainer.plan</code>, <code>trainer.session</code>.</p>
 <ul>
-<li><strong>Desktop studio</strong> (<code>eframe</code>/<code>egui</code>) — <strong>Spectator</strong> section (league tables,</li>
+<li><strong>Desktop studio</strong> (<code>eframe</code>/<code>egui</code>) - <strong>Spectator</strong> section (league tables,</li>
 </ul>
 <p>fixtures, predictor) and <strong>Personal</strong> section (<strong>Trainer</strong> for gym/home plans</p>
 <p>and workouts, <strong>Lab</strong> for Banister, gait, pacing simulator), theme toggle,</p>
@@ -317,7 +317,7 @@ cargo run -p sportscraft-mcp
 <p>race-ready window (<code>+5 .. +18</code>) is meaningful; a 21-day taper from a hard block</p>
 <p>reaches it. With no taper, a hard 14-day demo block sits around <code>-53</code>, and the</p>
 <p>UI shows the target range so the gap is visible rather than hidden.</p>
-<h2 class="section-title">Status — does today / next week / non-goals</h2>
+<h2 class="section-title">Status - does today / next week / non-goals</h2>
 <p><strong>Does today:</strong> Spectator soccer (5 European leagues, tables, fixtures,</p>
 <p>predictor) + Personal trainer (gym/home catalog, weekly plans, coached</p>
 <p>workouts) + Banister CTL/ATL/TSB lab + race pacing (800 m–100 km) + IMU gait;</p>
@@ -327,8 +327,8 @@ cargo run -p sportscraft-mcp
 <p>importer decision + source labeling; banister-sim recipe.</p>
 <p><strong>Non-goals:</strong> not medical advice (pacing + trainer guidance carry the line); no</p>
 <p>live scores feed, no wearable auto-sync yet.</p>
-<h2 class="section-title">Lineage — the Storytold craft-app pattern</h2>
-<p>Storytold ArtCraft (storytold/artcraft — &quot;the IDE for artists&quot;) was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with <code>run.json</code> + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.</p>
+<h2 class="section-title">Lineage - the Storytold craft-app pattern</h2>
+<p>Storytold ArtCraft (storytold/artcraft - &quot;the IDE for artists&quot;) was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with <code>run.json</code> + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.</p>
 
   
   <div class="page-break"></div><h2 class="section-title">Complete MCP Tool &amp; CLI Verb Reference</h2><p>SportsCraft exposes the same capability surface three ways: the MCP stdio server,</p>
@@ -533,24 +533,24 @@ sportscraft-cli trainer-session   &lt;goal&gt; &lt;location&gt; &lt;level&gt; &l
 <p>Each command prints the same JSON payload as the MCP tool (pretty-printed).</p>
 <h2 class="section-title">Desktop UI</h2>
 <ul>
-<li><strong>Spectator</strong> — league selector, standings table, fixtures, match predictor</li>
+<li><strong>Spectator</strong> - league selector, standings table, fixtures, match predictor</li>
 </ul>
 <p>(all demo data, labeled <code>source: demo</code>).</p>
 <ul>
-<li><strong>Personal → Trainer</strong> — goal / gym-or-home / level / days / minutes controls,</li>
+<li><strong>Personal → Trainer</strong> - goal / gym-or-home / level / days / minutes controls,</li>
 </ul>
 <p>weekly plan builder, single-workout builder, exercise library. Guidance is</p>
 <p>general fitness information, not medical advice.</p>
 <ul>
-<li><strong>Personal → Lab</strong> — Banister panel, gait panel, pacing simulator.</li>
-<li><strong>File</strong> — export the pacing plan as JSON (real file, real path reported) or</li>
+<li><strong>Personal → Lab</strong> - Banister panel, gait panel, pacing simulator.</li>
+<li><strong>File</strong> - export the pacing plan as JSON (real file, real path reported) or</li>
 </ul>
 <p>copy it to the clipboard.</p>
 <ul>
-<li><strong>Distances</strong> — 5K / 10K / half / marathon / 100K presets.</li>
-<li><strong>View</strong> — light/dark theme.</li>
-<li><strong>Help</strong> — About (version, transport, what is and is not implemented).</li>
-<li><strong>Locale selector</strong> — EN / DE / FR / ES / JA / KO / ZH; every UI string is</li>
+<li><strong>Distances</strong> - 5K / 10K / half / marathon / 100K presets.</li>
+<li><strong>View</strong> - light/dark theme.</li>
+<li><strong>Help</strong> - About (version, transport, what is and is not implemented).</li>
+<li><strong>Locale selector</strong> - EN / DE / FR / ES / JA / KO / ZH; every UI string is</li>
 </ul>
 <p>localized through <code>sportscraft_core::i18n</code>.</p>
 
