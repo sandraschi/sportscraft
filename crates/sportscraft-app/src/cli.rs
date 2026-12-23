@@ -1,4 +1,4 @@
-//! SportsCraft CLI — one subcommand per [`Command`] variant.
+//! SportsCraft CLI - one subcommand per [`Command`] variant.
 #![deny(clippy::unwrap_used)]
 #![deny(clippy::expect_used)]
 #![deny(clippy::panic)]

@@ -33,7 +33,7 @@ number.** Nothing else invents a number:
 1. bump the workspace version;
 2. mirror it in `installer/installer.nsi` (`Name`, `OutFile`, `DisplayName`);
 3. add a `CHANGELOG.md` section at the top;
-4. `cargo build --release --workspace` updates `Cargo.lock` — commit it.
+4. `cargo build --release --workspace` updates `Cargo.lock` - commit it.
 
 `installer/installer.nsi` and `Cargo.toml` drifting apart is a defect; the
 `assess` Rust checklist compares them.

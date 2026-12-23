@@ -393,7 +393,7 @@ impl SportsCraftApp {
                         ));
                         for item in &day.exercises {
                             ui.weak(format!(
-                                "{} — {} × {} ({}s rest)",
+                                "{} - {} × {} ({}s rest)",
                                 item.name, item.sets, item.reps, item.rest_seconds
                             ));
                         }
@@ -401,7 +401,7 @@ impl SportsCraftApp {
                 }
                 cols[0].weak(&plan.disclaimer);
             } else {
-                cols[0].weak("No plan yet — pick gym/home, goal, days, then build.");
+                cols[0].weak("No plan yet - pick gym/home, goal, days, then build.");
             }
 
             cols[1].heading(t(I18nKey::LabelWorkoutSession, self.locale));
@@ -417,7 +417,7 @@ impl SportsCraftApp {
                     }
                     ui.label("Main:");
                     for item in &session.main {
-                        ui.label(format!("{} — {} × {}", item.name, item.sets, item.reps));
+                        ui.label(format!("{} - {} × {}", item.name, item.sets, item.reps));
                         ui.weak(&item.cues);
                     }
                     ui.label("Cooldown:");
@@ -431,7 +431,7 @@ impl SportsCraftApp {
                 });
                 cols[1].weak(&session.disclaimer);
             } else {
-                cols[1].weak("No workout yet — set minutes, then build.");
+                cols[1].weak("No workout yet - set minutes, then build.");
             }
         });
 

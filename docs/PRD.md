@@ -1,4 +1,4 @@
-# SportsCraft — Product Requirements Document (PRD)
+# SportsCraft - Product Requirements Document (PRD)
 
 **Document Identifier:** `CRAFT-PRD-2026-SPORT-001`  
 **Version:** 1.1.0  
