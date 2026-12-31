@@ -4,7 +4,13 @@ All notable changes to SportsCraft. Version numbers live in `Cargo.toml`
 (`[workspace.package] version`) and are mirrored by `installer/installer.nsi`;
 see `docs/DEVELOPMENT.md` for the release convention.
 
-## Unreleased
+## 0.2.1 - 2026-12-31
+
+- Fixed: race prediction ignored the distance, so 1500 m and a marathon came out at the same pace.
+- Fixed: The programs start on a Windows without the Visual C++ runtime. Before, they needed `VCRUNTIME140.dll` and did not start on a fresh Windows.
+- Fixed: No black console window beside the app.
+- MCP server: works with clients on an older protocol version.
+- New: a Windows installer and a Claude Desktop extension.
 
 ### Fixed
 - **Race prediction ignored distance.** One speed was used for every race, so 1500 m and a
