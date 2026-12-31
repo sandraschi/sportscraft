@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 //! SportsCraft desktop studio (`eframe` / `egui`).
 //!
 //! Two top-level sections: **Spectator** (European soccer tables, fixtures,
