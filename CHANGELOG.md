@@ -6,6 +6,7 @@ see `docs/DEVELOPMENT.md` for the release convention.
 
 ## 0.2.1 - 2026-12-31
 
+- Fixed: Copy and paste work with other programs, and web links open in the browser. Before, neither did. Languages such as Japanese and Chinese show up properly.
 - Fixed: race prediction ignored the distance, so 1500 m and a marathon came out at the same pace.
 - Fixed: The programs start on a Windows without the Visual C++ runtime. Before, they needed `VCRUNTIME140.dll` and did not start on a fresh Windows.
 - Fixed: No black console window beside the app.
